@@ -13,6 +13,12 @@ jobs:
       description: "Check bundle for known CVEs"
       command: "rake bundle:audit"
 
+  npm-audit:
+    uses: ./.github/workflows/build.yml
+    with:
+      description: "Check npm packages for known CVEs"
+      command: "rake npm:audit"
+
   brakeman:
     uses: ./.github/workflows/build.yml
     with:
