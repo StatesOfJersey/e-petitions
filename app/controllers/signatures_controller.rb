@@ -208,7 +208,7 @@ class SignaturesController < ApplicationController
   end
 
   def signature_params
-    params.require(:signature).permit(*signature_attributes)
+    params.expect(signature: signature_attributes)
   end
 
   def signature_params_for_create

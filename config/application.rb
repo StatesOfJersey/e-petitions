@@ -1,4 +1,5 @@
 require_relative "boot"
+require_relative "../lib/strip_forwarded_host"
 
 require "rails"
 # Pick the frameworks you want:
@@ -59,6 +60,10 @@ module Jpets
       "BulkVerification::InvalidBulkRequest" => :bad_request,
       "Admin::AccessDenied" => :forbidden
     )
+
+    # Remove headers that override the request host and remote ip so that a
+    # client can't spoof them. Nothing in front of the application sets them.
+    config.middleware.insert 0, StripForwardedHost
 
     # Don't generate system test files.
     config.generators.system_tests = nil

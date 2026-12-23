@@ -31,7 +31,7 @@ class FeedbackController < ApplicationController
   end
 
   def feedback_params
-    params.require(:feedback).permit(*feedback_attributes).merge(user_agent)
+    params.expect(feedback: feedback_attributes).merge(user_agent)
   end
 
   def feedback_attributes
