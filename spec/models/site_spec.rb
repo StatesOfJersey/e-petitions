@@ -730,6 +730,35 @@ RSpec.describe Site, type: :model do
         expect(site.authenticate("petitions", "!letmein")).to eq(false)
       end
     end
+
+    context "when the username is incorrect" do
+      it "returns false" do
+        expect(site.authenticate("!petitions", "letmein")).to eq(false)
+      end
+
+      it "still checks the password" do
+        site.save!
+
+        expect(BCrypt::Engine).to receive(:hash_secret).with("letmein", anything).and_call_original
+        site.authenticate("!petitions", "letmein")
+      end
+    end
+
+    context "when the username and password are nil" do
+      it "returns false" do
+        expect(site.authenticate(nil, nil)).to eq(false)
+      end
+    end
+
+    context "when no password has been set" do
+      subject :site do
+        described_class.create!(username: "petitions")
+      end
+
+      it "returns false" do
+        expect(site.authenticate("petitions", "")).to eq(false)
+      end
+    end
   end
 
   describe "#email_protocol" do
