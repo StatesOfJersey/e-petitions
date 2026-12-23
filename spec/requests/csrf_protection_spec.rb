@@ -74,12 +74,36 @@ RSpec.describe "CSRF protection", type: :request, csrf: true do
     context "when a logged in user submits a form without a valid token" do
       before { login }
 
-      it "raises an error rather than resetting the session" do
-        expect {
-          post "/admin/tags", params: { tag: { name: "Forged" }, authenticity_token: "invalid" }
-        }.to raise_error(ActionController::InvalidAuthenticityToken)
+      it "logs out the user rather than only resetting the session" do
+        post "/admin/tags", params: { tag: { name: "Forged" }, authenticity_token: "invalid" }
 
+        expect(response).to redirect_to("https://moderate.petitions.gov.je/admin/login")
+        expect(flash[:alert]).to eq("Your session couldn't be verified, please log in again")
         expect(Tag.where(name: "Forged")).not_to exist
+
+        get "/admin"
+        expect(response).to redirect_to("https://moderate.petitions.gov.je/admin/login")
+      end
+
+      it "invalidates the admin_user_credentials cookie" do
+        credentials = cookies["admin_user_credentials"]
+        post "/admin/tags", params: { tag: { name: "Forged" } }
+
+        reset!
+        host! "moderate.petitions.gov.je"
+        https!
+        cookies["admin_user_credentials"] = credentials
+
+        get "/admin"
+        expect(response).to redirect_to("https://moderate.petitions.gov.je/admin/login")
+      end
+
+      it "doesn't log out the user when the token is valid" do
+        get "/admin/tags/new"
+        post "/admin/tags", params: { tag: { name: "Valid" }, authenticity_token: authenticity_token }
+
+        expect(response).to redirect_to("https://moderate.petitions.gov.je/admin/tags")
+        expect(Tag.where(name: "Valid")).to exist
       end
 
       it "raises an error for the delayed job interface" do
