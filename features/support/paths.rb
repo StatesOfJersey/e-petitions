@@ -20,6 +20,12 @@ module NavigationHelpers
     when /^the feedback page$/
       feedback_url
 
+    when /^the login page$/
+      login_url
+
+    when /^the logout page$/
+      logout_url
+
     when /^the all petitions page$/
       petitions_url
 

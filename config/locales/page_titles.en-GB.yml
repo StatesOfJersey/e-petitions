@@ -4,6 +4,9 @@ en-GB:
     feedback:
       index: "Send feedback - Petitions"
       thanks: "Thank you - Petitions"
+    login:
+      new: "Login to view the website - Petitions"
+      create: "Login to view the website - Petitions"
     local_petitions:
       index:
         zero: "Local to you - Petitions"
