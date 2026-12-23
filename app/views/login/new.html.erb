@@ -1,0 +1,19 @@
+<div class="text-page">
+  <h1 class="page-title">Login to view the website</h1>
+
+  <%= form_for @login, url: login_path do |form| %>
+    <%= form_row for: [@login, :username] do %>
+      <%= form.label :username, "Username", class: "form-label" %>
+      <%= error_messages_for_field @login, :username %>
+      <%= form.text_field :username, maxlength: 255, autocomplete: "username", class: "form-control" %>
+    <% end %>
+
+    <%= form_row for: [@login, :password] do %>
+      <%= form.label :password, "Password", class: "form-label" %>
+      <%= error_messages_for_field @login, :password %>
+      <%= form.password_field :password, maxlength: 255, autocomplete: "current-password", class: "form-control" %>
+    <% end %>
+
+    <%= submit_tag "Login", class: "button" %>
+  <% end %>
+</div>

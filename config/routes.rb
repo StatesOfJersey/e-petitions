@@ -25,6 +25,12 @@ Rails.application.routes.draw do
       end
     end
 
+    controller 'login' do
+      get  '/login',  action: 'new',     as: :login
+      post '/login',  action: 'create',  as: :create_login
+      get  '/logout', action: 'destroy', as: :logout
+    end
+
     controller 'local_petitions' do
       scope '/petitions/local' do
         get '/',        action: 'index', as: :local_petitions

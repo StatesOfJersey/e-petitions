@@ -1,4 +1,6 @@
 class PagesController < ApplicationController
+  skip_before_action :authenticate, only: [:browserconfig, :manifest]
+
   def index
     respond_to do |format|
       format.html

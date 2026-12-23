@@ -8,6 +8,13 @@ en-GB:
               blank: "Comment must be completed"
             email:
               invalid: "Email not recognised."
+        login_form:
+          attributes:
+            username:
+              blank: "Username must be completed"
+              invalid: "Username/password not recognised"
+            password:
+              blank: "Password must be completed"
 
   activerecord:
     errors:
