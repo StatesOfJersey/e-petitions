@@ -1,5 +1,8 @@
 class ApplicationController < ActionController::Base
-  protect_from_forgery with: :exception
+  # Public forms don't depend on the session, so reset it rather than raising
+  # an error when the token doesn't match. Mobile browsers that are expunged
+  # from memory can lose the session cookie but keep the token in the page.
+  protect_from_forgery with: :reset_session
 
   before_action :reload_site
   before_action :service_unavailable, unless: :site_enabled?

@@ -2,6 +2,9 @@ class Admin::UserSessionsController < Admin::AdminController
   skip_before_action :require_admin, only: [:new, :create, :destroy, :status]
   skip_before_action :check_for_password_change
 
+  # Reset the session so that a CSRF token can't be reused after logging in or out
+  before_action :reset_session, only: [:create, :destroy]
+
   def new
     @user_session = AdminUserSession.new
   end
