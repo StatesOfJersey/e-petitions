@@ -2,12 +2,15 @@ class AdminUserSession < Authlogic::Session::Base
   allow_http_basic_auth false
   consecutive_failed_logins_limit AdminUser::DISABLED_LOGIN_COUNT
   logout_on_timeout true
+  same_site "Lax"
 
   before_save do
     record.reset_persistence_token!
   end
 
   before_destroy do
+    controller.reset_session
+
     if stale?
       stale_record.reset_persistence_token!
     else
