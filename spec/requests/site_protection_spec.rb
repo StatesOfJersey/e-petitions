@@ -27,7 +27,7 @@ RSpec.describe "site protection", type: :request do
     expect(response).to have_http_status(:ok)
   end
 
-  it "allows access after logging in", csrf: false do
+  it "allows access after logging in without an authenticity token", csrf: true do
     post "/login", params: { login_form: { username: "username", password: "password" } }, headers: headers
     expect(response).to redirect_to("https://petitions.gov.je/")
 

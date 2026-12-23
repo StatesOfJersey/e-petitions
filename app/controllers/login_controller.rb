@@ -1,4 +1,8 @@
 class LoginController < ApplicationController
+  # The login only sets the login cookie and the username and password are
+  # shared, so there's nothing for a forged request to gain. Skipping the check
+  # avoids an error when a mobile browser has lost the session cookie.
+  skip_before_action :verify_authenticity_token
   skip_before_action :service_unavailable
   skip_before_action :authenticate
 

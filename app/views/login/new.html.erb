@@ -1,7 +1,7 @@
 <div class="text-page">
   <h1 class="page-title">Login to view the website</h1>
 
-  <%= form_for @login, url: login_path do |form| %>
+  <%= form_for @login, url: login_path, authenticity_token: false do |form| %>
     <%= form_row for: [@login, :username] do %>
       <%= form.label :username, "Username", class: "form-label" %>
       <%= error_messages_for_field @login, :username %>
