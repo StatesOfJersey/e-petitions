@@ -1,11 +1,12 @@
 version: 2
 updates:
   - package-ecosystem: bundler
+    # Rails minor and major upgrades are done manually.
     ignore:
       - dependency-name: "rails"
-        update-types: ["version-update:semver-minor"]
-      - dependency-name: "*"
-        update-types: ["version-update:semver-major"]
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
     directory: /
     schedule:
       interval: weekly
