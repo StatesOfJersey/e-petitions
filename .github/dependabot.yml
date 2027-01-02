@@ -2,6 +2,9 @@ version: 2
 updates:
   - package-ecosystem: bundler
     ignore:
+      # multi_test 2.0 breaks cucumber-rails 4.2 - see the note in the Gemfile.
+      - dependency-name: "multi_test"
+        update-types: ["version-update:semver-major"]
       - dependency-name: "rails"
         update-types: ["version-update:semver-minor"]
       - dependency-name: "*"

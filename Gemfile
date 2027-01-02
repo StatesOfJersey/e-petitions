@@ -54,6 +54,12 @@ group :test do
   gem 'nokogiri'
   gem 'shoulda-matchers'
   gem 'cucumber-rails', require: false
+  # multi_test 2.0 removed the Minitest autorun shim that cucumber-rails 4.2
+  # relies on, so Minitest runs after cucumber and fails the build.
+  # Remove once fixed upstream:
+  #   https://github.com/cucumber/multi_test/issues/143
+  #   https://github.com/cucumber/cucumber-rails/issues/629
+  gem 'multi_test', '~> 1.1'
   gem 'database_cleaner'
   gem 'capybara'
   gem 'factory_bot_rails'
