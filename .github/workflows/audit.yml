@@ -1,0 +1,23 @@
+name: Audit
+
+# Dependabot version updates only run weekly, and Dependabot security
+# updates only fire once GitHub has reviewed an advisory, which can lag
+# behind disclosure. Check daily for newly published advisories against
+# the current dependencies so we can act before either of those catch up.
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+jobs:
+  bundle-audit:
+    uses: ./.github/workflows/build.yml
+    with:
+      description: "Check bundle for known CVEs"
+      command: "rake bundle:audit"
+
+  npm-audit:
+    uses: ./.github/workflows/build.yml
+    with:
+      description: "Check npm packages for known CVEs"
+      command: "rake npm:audit"

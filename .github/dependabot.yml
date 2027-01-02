@@ -8,51 +8,74 @@ updates:
         update-types: ["version-update:semver-major"]
     directory: /
     schedule:
-      interval: daily
+      interval: weekly
+      day: monday
+      time: "07:00"
+      timezone: Europe/Jersey
     versioning-strategy: increase-if-necessary
     open-pull-requests-limit: 10
     allow:
       - dependency-type: "direct"
       - dependency-type: "indirect"
     groups:
-      aws:
+      bundler:
         applies-to: version-updates
         patterns:
-          - "aws-*"
+          - "*"
         update-types:
           - "minor"
           - "patch"
-      rails:
-        applies-to: version-updates
+      bundler-security:
+        applies-to: security-updates
         patterns:
-          - "action*"
-          - "active*"
-          - "rails"
-          - "railties"
-        update-types:
-          - "patch"
+          - "*"
 
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: daily
+      interval: weekly
+      day: monday
+      time: "07:00"
+      timezone: Europe/Jersey
     versioning-strategy: increase-if-necessary
+    groups:
+      npm:
+        applies-to: version-updates
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+      npm-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
 
   # Ruby needs to be upgraded manually in multiple places, so cannot be upgraded by Dependabot.
   - package-ecosystem: docker
     ignore:
       - dependency-name: ruby
-    directory: /docker/mailcatcher
+    directories:
+      - /docker/mailcatcher
+      - /docker/ruby
     schedule:
       interval: weekly
-  - package-ecosystem: docker
-    ignore:
-      - dependency-name: ruby
-    directory: /docker/ruby
-    schedule:
-      interval: weekly
+      day: monday
+      time: "07:00"
+      timezone: Europe/Jersey
+    groups:
+      docker:
+        patterns:
+          - "*"
 
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: daily
+      interval: weekly
+      day: monday
+      time: "07:00"
+      timezone: Europe/Jersey
+    groups:
+      github-actions:
+        patterns:
+          - "*"
